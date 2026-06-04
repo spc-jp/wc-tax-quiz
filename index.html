@@ -361,7 +361,7 @@ body{
     <div class="header-badge">⚽🏆 World Cup × Tax Quiz</div>
     <h1>ワールドカップ<br>×税金クイズ</h1>
     <p>世界の税金をサッカーで学ぼう！</p>
-    <div class="flag-row">🇯🇵🌍🇧🇷🇩🇪🇫🇷🇺🇸🌏</div>
+    <div class="flag-row">🇯🇵 <span id="globeSpin" style="display:inline-block;font-size:32px;transition:transform 0.3s;"></span> 🇧🇷🇩🇪🇫🇷🇺🇸</div>
   </div>
 
   <!-- スタート画面 -->
@@ -724,7 +724,29 @@ function shareResult(){
   }
 }
 
+const GLOBES=['🌍','🌎','🌏'];
+let globeIdx=0;
+function spinGlobe(){
+  const el=document.getElementById('globeSpin');
+  if(!el) return;
+  el.style.transform='scale(0.5) rotate(180deg)';
+  el.style.opacity='0';
+  setTimeout(()=>{
+    globeIdx=(globeIdx+1)%GLOBES.length;
+    el.textContent=GLOBES[globeIdx];
+    el.style.transition='transform 0.4s ease, opacity 0.4s ease';
+    el.style.transform='scale(1) rotate(0deg)';
+    el.style.opacity='1';
+  },300);
+}
+function initGlobe(){
+  const el=document.getElementById('globeSpin');
+  if(el){el.textContent=GLOBES[0];el.style.opacity='1';}
+  setInterval(spinGlobe,1200);
+}
+
 createStars();
+initGlobe();
 </script>
 </body>
 </html>
