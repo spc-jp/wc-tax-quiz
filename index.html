@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚽ ワールドカップ×税金クイズ</title>
+<title>⚽🏆 ワールドカップ×税金クイズ</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -358,7 +358,7 @@ body{
 
 <div id="app">
   <div class="header">
-    <div class="header-badge">⚽ World Cup × Tax Quiz</div>
+    <div class="header-badge">⚽🏆 World Cup × Tax Quiz</div>
     <h1>ワールドカップ<br>×税金クイズ</h1>
     <p>世界の税金をサッカーで学ぼう！</p>
     <div class="flag-row">🇯🇵🌍🇧🇷🇩🇪🇫🇷🇺🇸🌏</div>
@@ -692,7 +692,7 @@ function showResult(){
 
   const pct=correctCount/10;
   let rank,rankClass,emoji;
-  if(pct>=0.9){rank='🥇 S ランク　税金マスター！';rankClass='rank-s';emoji='🏆';}
+  if(pct>=0.9){rank='🥇 S ランク　税金マスター！';rankClass='rank-s';emoji='⚽🏆';}
   else if(pct>=0.7){rank='🥈 A ランク　税務の達人！';rankClass='rank-a';emoji='🎖';}
   else if(pct>=0.5){rank='🥉 B ランク　まずまずです！';rankClass='rank-b';emoji='⚽';}
   else{rank='📚 C ランク　もう一度挑戦！';rankClass='rank-c';emoji='📖';}
@@ -716,7 +716,7 @@ function retryQuiz(){
 function shareResult(){
   const score=document.getElementById('resultScore').textContent;
   const rank=document.getElementById('resultRank').textContent;
-  const text=`⚽ ワールドカップ×税金クイズ\n\n結果：${score}/10点\n${rank}\n\n#ワールドカップ #税金クイズ #サッカー`;
+  const text=`⚽🏆 ワールドカップ×税金クイズ\n\n結果：${score}/10点\n${rank}\n\n#ワールドカップ #税金クイズ #サッカー`;
   if(navigator.share){
     navigator.share({title:'ワールドカップ×税金クイズ',text:text}).catch(()=>{});
   } else {
